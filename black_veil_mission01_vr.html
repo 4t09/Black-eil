@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>BLACK VEIL — Mission 01: The Package</title>
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <style>
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05070a;font-family:Arial,sans-serif}
+    #intro{position:fixed;z-index:5;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#05070aee,#111923ee);color:#e9edf2;padding:24px;box-sizing:border-box}
+    #panel{max-width:560px;border:1px solid #596575;border-radius:16px;padding:24px;background:#0b1119eF;box-shadow:0 20px 70px #000}
+    h1{letter-spacing:.18em;margin:0 0 8px;font-size:clamp(28px,6vw,46px)}
+    .sub{color:#aab8c8;letter-spacing:.12em;font-size:12px}
+    p{line-height:1.5;color:#d4dce5}
+    button{background:#d6e0e9;color:#101820;border:0;border-radius:9px;padding:13px 20px;font-weight:bold;font-size:16px}
+    #hint{position:fixed;z-index:4;left:12px;right:12px;bottom:12px;text-align:center;color:#e6edf5;background:#07101acc;padding:10px;border:1px solid #425163;border-radius:10px;font-size:13px;pointer-events:none}
+    #status{color:#a9d8bd;font-weight:bold}
+  </style>
+</head>
+<body>
+  <div id="intro">
+    <div id="panel">
+      <div class="sub">A VR STEALTH THRILLER PROTOTYPE</div>
+      <h1>BLACK VEIL</h1>
+      <p><b>MISSION 01 — THE PACKAGE</b></p>
+      <p>You are home. A package has been left outside your apartment. Explore the room, approach the front door, and inspect the package.</p>
+      <p>For Quest: press <b>Enter VR</b>, then use the controller trigger to interact with highlighted objects. You can also look at an object and use the on-screen reticle.</p>
+      <button id="start">ENTER THE APARTMENT</button>
+      <p class="sub">EARLY BROWSER BUILD · VERSION 0.1</p>
+    </div>
+  </div>
+
+  <div id="hint">Explore the apartment · Find the front door · Inspect the package</div>
+
+  <a-scene
+    renderer="colorManagement:true; physicallyCorrectLights:true; exposure:1.15"
+    background="color: #080d14"
+    fog="type: exponential; color: #080d14; density: 0.035"
+    vr-mode-ui="enabled:true"
+    device-orientation-permission-ui="enabled:true">
+
+    <a-assets>
+      <a-mixin id="interactive" class="clickable" animation__hover="property:scale; to:1.04 1.04 1.04; dur:180; startEvents:mouseenter" animation__leave="property:scale; to:1 1 1; dur:180; startEvents:mouseleave"></a-mixin>
+    </a-assets>
+
+    <!-- Apartment shell -->
+    <a-entity>
+      <a-plane rotation="-90 0 0" width="12" height="12" color="#30343a" roughness="0.95"></a-plane>
+      <a-plane position="0 3 -6" width="12" height="6" color="#252b33"></a-plane>
+      <a-plane position="0 3 6" rotation="0 180 0" width="12" height="6" color="#202832"></a-plane>
+      <a-plane position="-6 3 0" rotation="0 90 0" width="12" height="6" color="#242b33"></a-plane>
+      <a-plane position="6 3 0" rotation="0 -90 0" width="12" height="6" color="#242b33"></a-plane>
+      <a-plane position="0 6 0" rotation="90 0 0" width="12" height="12" color="#171e27"></a-plane>
+    </a-entity>
+
+    <!-- Warm pool of light -->
+    <a-entity light="type:ambient; intensity:0.32; color:#b9c9df"></a-entity>
+    <a-entity position="-1 4 -1" light="type:point; intensity:1.1; distance:9; decay:2; color:#d5b98b"></a-entity>
+    <a-cylinder position="-1 5.55 -1" radius="0.34" height="0.08" color="#20252c"></a-cylinder>
+    <a-cylinder position="-1 5.48 -1" radius="0.25" height="0.04" color="#d5b98b" material="emissive:#c49c63; emissiveIntensity:0.6"></a-cylinder>
+
+    <!-- Rug and furniture -->
+    <a-box position="0 0.025 -1.2" width="4.3" height="0.04" depth="3.1" color="#4b4140"></a-box>
+    <a-box position="-2.7 0.45 -2.0" width="1.3" height="0.9" depth="0.8" color="#343b43"></a-box>
+    <a-box position="-2.7 0.94 -2.0" width="1.34" height="0.12" depth="0.84" color="#48515b"></a-box>
+    <a-box position="1.5 0.35 -2.0" width="1.7" height="0.7" depth="0.8" color="#4a3931"></a-box>
+    <a-box position="1.5 0.73 -2.0" width="1.8" height="0.08" depth="0.9" color="#60483b"></a-box>
+    <a-box position="1.5 0.9 -2.0" width="0.45" height="0.28" depth="0.35" color="#a6a7a1"></a-box>
+
+    <!-- Kitchen counter and fridge -->
+    <a-box position="-4.8 1.1 -3.2" width="1.8" height="1.1" depth="1.1" color="#41474d"></a-box>
+    <a-box position="-4.8 1.68 -3.2" width="1.9" height="0.08" depth="1.15" color="#777c80"></a-box>
+    <a-box position="-5.35 1.25 -4.25" width="0.85" height="2.4" depth="0.85" color="#aeb6bd" metalness="0.45" roughness="0.35"></a-box>
+    <a-box position="-5.35 1.25 -3.81" width="0.025" height="2.25" depth="0.03" color="#555e66"></a-box>
+    <a-box position="-5.0 1.25 -3.78" width="0.035" height="0.55" depth="0.04" color="#3b4249"></a-box>
+
+    <!-- Front door: opens when interacted with -->
+    <a-entity id="doorPivot" position="0 0 -5.82">
+      <a-box id="frontDoor" class="clickable" position="0 1.35 0" width="1.55" height="2.7" depth="0.12" color="#49372d" material="roughness:0.8" data-label="Front door"></a-box>
+      <a-box position="0 1.35 0.071" width="1.3" height="2.45" depth="0.015" color="#594538"></a-box>
+      <a-sphere position="0.55 1.25 0.12" radius="0.055" color="#c5a66c" metalness="0.8"></a-sphere>
+    </a-entity>
+    <a-box position="0 1.38 -5.92" width="1.72" height="2.85" depth="0.08" color="#111820" material="wireframe:true" opacity="0.25"></a-box>
+
+    <!-- Hallway beyond door -->
+    <a-plane position="0 0 -8" rotation="-90 0 0" width="4" height="5" color="#252a30"></a-plane>
+    <a-plane position="0 2.5 -8" width="4" height="5" color="#151b23"></a-plane>
+    <a-entity position="0 2.1 -7.5" light="type:point; intensity:0.45; distance:5; color:#8da2bd"></a-entity>
+
+    <!-- Package just outside the door -->
+    <a-entity id="package" position="0 0.22 -7.05" class="clickable">
+      <a-box id="box" width="0.65" height="0.42" depth="0.52" color="#9b7952" material="roughness:0.95"></a-box>
+      <a-box position="0 0.215 0" width="0.08" height="0.012" depth="0.54" color="#d0b184"></a-box>
+      <a-box position="0 0.215 0" width="0.67" height="0.012" depth="0.08" color="#d0b184"></a-box>
+      <a-text value="FOR ELIAS" align="center" color="#211a14" width="1.3" position="0 0.03 0.267" rotation="0 0 0"></a-text>
+    </a-entity>
+
+    <!-- Interactive note appears after inspecting package -->
+    <a-entity id="note" visible="false" position="0 1.05 -6.9">
+      <a-plane width="1.65" height="0.8" color="#d9d2bd" material="side:double"></a-plane>
+      <a-text value="DO NOT TRUST THE CALLER.\n— M" align="center" color="#242424" width="1.45" position="0 0 0.012"></a-text>
+    </a-entity>
+
+    <!-- Camera and gaze cursor -->
+    <a-entity id="rig" position="0 0 2.7">
+      <a-camera id="camera" position="0 1.65 0" look-controls wasd-controls="acceleration:22">
+        <a-cursor id="cursor" fuse="false" raycaster="objects:.clickable" material="color:#e6d7b6; shader:flat" geometry="primitive:ring; radiusInner:0.008; radiusOuter:0.013"></a-cursor>
+      </a-camera>
+      <a-entity laser-controls="hand:left" raycaster="objects:.clickable; far:12" line="color:#d7e4f2; opacity:0.65"></a-entity>
+      <a-entity laser-controls="hand:right" raycaster="objects:.clickable; far:12" line="color:#d7e4f2; opacity:0.65"></a-entity>
+    </a-entity>
+
+    <!-- Mission title -->
+    <a-text value="BLACK VEIL  /  THE PACKAGE" position="-2.2 2.8 -4.5" width="4" color="#c6d0dc" opacity="0.65"></a-text>
+  </a-scene>
+
+  <script>
+    const intro = document.getElementById('intro');
+    const hint = document.getElementById('hint');
+    const scene = document.querySelector('a-scene');
+    const door = document.getElementById('doorPivot');
+    const frontDoor = document.getElementById('frontDoor');
+    const packageEntity = document.getElementById('package');
+    const note = document.getElementById('note');
+    let doorOpen = false;
+    let packageRead = false;
+
+    document.getElementById('start').addEventListener('click', () => {
+      intro.style.display = 'none';
+      hint.textContent = 'Find the front door. Use a controller trigger or gaze at an object and click.';
+    });
+
+    frontDoor.addEventListener('click', () => {
+      doorOpen = !doorOpen;
+      door.setAttribute('animation', {
+        property: 'rotation',
+        to: `0 ${doorOpen ? -92 : 0} 0`,
+        dur: 850,
+        easing: 'easeInOutSine'
+      });
+      hint.textContent = doorOpen ? 'The hallway is quiet. Something is waiting outside.' : 'The door is closed.';
+    });
+
+    packageEntity.addEventListener('click', () => {
+      if (!doorOpen) {
+        hint.textContent = 'The package is outside. Open the front door first.';
+        return;
+      }
+      if (!packageRead) {
+        packageRead = true;
+        note.setAttribute('visible', 'true');
+        hint.innerHTML = '<span id="status">CLUE FOUND:</span> “Do not trust the caller.” Mission objective updated.';
+      } else {
+        hint.textContent = 'The package is empty now. The note is the only clue.';
+      }
+    });
+
+    scene.addEventListener('enter-vr', () => {
+      hint.textContent = 'VR ACTIVE · Use either controller trigger to interact with the door and package.';
+    });
+    scene.addEventListener('exit-vr', () => {
+      hint.textContent = 'Explore the apartment · Find the front door · Inspect the package';
+    });
+  </script>
+</body>
+</html>
